@@ -17,7 +17,6 @@ MGR = dict(name="Eva Beadle", company="BSA Talent", url="https://www.bsatalent.c
 EMAIL = MGR["email"]   # every public contact point on the site is the manager's
 DESC = "J. Penberth Rabold is a Los Angeles and Pittsburgh writer-director: short films, music videos, and Dallas & Allegra, a Rust Belt love story."
 NAV = [("/", "Home"), ("/filmography/", "Filmography"), ("/writing/", "Writing"), ("/biography/", "Biography"), ("/contact/", "Contact")]
-SEEDSPARK = "https://seedandspark.com/fund/dallasallegra"
 SUBSTACK = "https://jpenberth.substack.com"
 IMDB = "https://www.imdb.com/name/nm2399602/"
 CONTACT_ENDPOINT = "https://formspree.io/f/meaeqzvb"   # paste the Google Apps Script web-app URL here (see tools/google-apps-script/Code.gs)
@@ -320,7 +319,7 @@ def da_feature():
 <a class="da-poster" href="/projects/dallas-and-allegra/"><img src="/assets/img/da/poster-vertical.jpg" alt="Dallas &amp; Allegra — a short film, Love Is Destruction" loading="lazy" width="1087" height="1446"></a>
 <div><p class="eyebrow">Now / Next</p><h2 class="serif">Dallas &amp; Allegra</h2><p class="lede">Love is destruction.</p>
 <p>She's got a plane ticket to Oxford. He's got a safe full of cash and one last score. In a steel town built on dead dreams, they fall for each other anyway, and discover the fastest way out of hell is straight through it, together.</p>
-<p class="btns"><a class="btn" href="/projects/dallas-and-allegra/">The film</a><a class="btn ghost" href="{SEEDSPARK}" rel="noopener">Support it on Seed&amp;Spark</a></p></div></div></section>"""
+<p class="btns"><a class="btn" href="/projects/dallas-and-allegra/">The film</a></p></div></div></section>"""
 
 def writing_teaser():
     ps = writing_posts()[:3]
@@ -366,11 +365,11 @@ def da_page():
     schema = {"@context": "https://schema.org", "@type": "Movie", "name": "Dallas & Allegra", "alternateName": "Love Is Destruction",
               "description": "A Rust Belt Romeo and Juliet: a fallen quarterback turned dealer and a steel heiress with a plane ticket to Oxford fall for each other in a dying steel town.",
               "director": {"@type": "Person", "name": NAME, "url": SITE}, "author": {"@type": "Person", "name": NAME}, "genre": ["Drama", "Romance", "Crime"],
-              "image": SITE + "/assets/img/da/poster-vertical.jpg", "url": SITE + path, "sameAs": [DA_SITE, SEEDSPARK]}
+              "image": SITE + "/assets/img/da/poster-vertical.jpg", "url": SITE + path, "sameAs": [DA_SITE]}
     return head("Dallas & Allegra: Love Is Destruction | " + NAME, "She's got a plane ticket to Oxford. He's got a safe full of cash and one last score. A Rust Belt Romeo and Juliet, written and directed by J. Penberth Rabold.", path, ld(schema)) + f"""<body class="dapage">{header('/projects/')}
 <section class="dahero"><img src="/assets/img/da/hero-skyline-wide.jpg" alt="Dallas and Allegra silhouetted before a full moon over the Pittsburgh skyline" width="1672" height="941"><div class="shade"></div></section>
 <main class="wrap page narrow dabody"><p class="eyebrow">A short film</p><h1 class="serif">Dallas &amp; Allegra</h1><p class="lede">Love is destruction.</p>
-<p class="btns"><a class="btn" href="{SEEDSPARK}" rel="noopener">Support the film on Seed&amp;Spark</a><a class="btn ghost" href="{DA_SITE}" rel="noopener">dallasandallegra.com</a></p>
+<p class="btns"><a class="btn" href="{DA_SITE}" rel="noopener">dallasandallegra.com</a></p>
 <h2>The story</h2><p>In Bellvue Falls, everyone is addicted to something. Two young star-crossed lovers are about to choose the most dangerous one: each other.</p>
 <p>Dallas Dixon, a fallen quarterback turned dealer, is two payments away from walking out of the only life this town ever offered him. Allegra Cunningham, a trust fund baby and heir to the Cunningham steel fortune, was born on the right side of town and is less than a year from a plane to Oxford.</p>
 <p>Then she tracks him down at a local diner to return her addict mother's Oxy. One late-night conversation later, two people who were never supposed to meet believe they can outrun everything.</p>
